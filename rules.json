@@ -1,0 +1,44 @@
+{
+  "rules": {
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('role').val() === 'student'",
+        ".validate": "newData.hasChildren(['role'])"
+      }
+    },
+    "routes": {
+      ".read": "auth != null",
+      "$bus": {
+        "stops": {
+          "$i": {
+            "lat": {
+              ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'driver' && root.child('users').child(auth.uid).child('bus').val() === $bus",
+              ".validate": "newData.isNumber() && newData.val() >= -90 && newData.val() <= 90"
+            },
+            "lng": {
+              ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'driver' && root.child('users').child(auth.uid).child('bus').val() === $bus",
+              ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+            }
+          }
+        }
+      }
+    },
+    "buses": {
+      ".read": "auth != null",
+      "$bus": {
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'driver' && root.child('users').child(auth.uid).child('bus').val() === $bus",
+        ".validate": "newData.hasChildren(['lat', 'lng', 'time'])",
+        "lat": {
+          ".validate": "newData.isNumber() && newData.val() >= -90  && newData.val() <= 90"
+        },
+        "lng": {
+          ".validate": "newData.isNumber() && newData.val() >= -180 && newData.val() <= 180"
+        },
+        "online": {
+          ".validate": "newData.isBoolean()"
+        }
+      }
+    }
+  }
+}

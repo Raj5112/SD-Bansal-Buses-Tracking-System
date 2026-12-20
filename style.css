@@ -1,0 +1,64 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: Arial, sans-serif; background: #f1f5f9; color: #1e293b; }
+
+header { background: #123b70; color: white; text-align: center; padding: 25px 10px; }
+header h1 { font-size: 26px; margin-bottom: 8px; }
+
+.container { max-width: 1000px; margin: 25px auto; padding: 15px; }
+
+.bus-info, .driver-box, .map-section {
+    background: white; padding: 20px; border-radius: 12px;
+    box-shadow: 0 2px 10px #00000010;
+}
+.bus-info, .driver-box { margin-bottom: 20px; }
+.bus-info h2, .map-section h2 { margin-bottom: 15px; color: #123b70; }
+.bus-info p, .driver-box p { margin: 12px 0; font-size: 16px; }
+
+#status { color: #dc2626; font-weight: bold; }
+#status.live { color: #16a34a; }
+
+#map { width: 100%; height: 450px; border-radius: 10px; z-index: 1; position: relative; overflow: hidden; }
+.leaflet-container img, .leaflet-tile { max-width: none !important; }
+.bus-icon { font-size: 28px; line-height: 1; filter: drop-shadow(0 2px 2px #0006); }
+
+.controls { text-align: center; margin: 25px 0; }
+button {
+    padding: 13px 25px; border: none; border-radius: 8px; color: white;
+    font-size: 16px; cursor: pointer; margin: 5px; background: #123b70;
+}
+button:hover { opacity: 0.85; }
+#startShare { background: #16a34a; }
+#stopShare  { background: #dc2626; }
+
+#sendStatus.on  { color: #16a34a; font-weight: bold; }
+#sendStatus.off { color: #dc2626; font-weight: bold; }
+
+.notice { text-align: center; color: #64748b; margin: 15px; }
+
+@media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    #map { height: 320px; }
+    button { width: 100%; }
+}
+
+/* ---- login + bus list ---- */
+.topbar { display: flex; justify-content: space-between; max-width: 1000px; margin: 0 auto 12px; font-size: 14px; }
+.topbar a { color: #cbd5e1; text-decoration: none; }
+.tabs { display: flex; gap: 8px; margin-bottom: 15px; }
+.tab { flex: 1; background: #e2e8f0; color: #1e293b; margin: 0; }
+.tab.active { background: #123b70; color: white; }
+.auth-box label { display: block; margin-top: 12px; font-weight: bold; }
+.auth-box input, .search { width: 100%; padding: 12px; margin-top: 6px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+#goBtn { width: 100%; margin: 18px 0 5px; }
+.bus-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-top: 15px; }
+.bus-card { background: white; border-radius: 12px; padding: 18px; box-shadow: 0 2px 10px #00000010; cursor: pointer; text-align: center; border: 2px solid transparent; }
+.bus-card:hover { border-color: #f59e0b; }
+.bus-card .num { font-size: 44px; font-weight: bold; color: #123b70; }
+.bus-card .reg { color: #64748b; font-size: 13px; }
+.bus-card .rname { margin-top: 6px; }
+
+
+
+#saveStop { background:#1d4ed8; }
+#undoStop { background:#64748b; }

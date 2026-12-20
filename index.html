@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - SD Bansal Buses Tracking System</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚌%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+<div class="app">
+
+    <!-- Left sidebar -->
+    <aside class="sidebar">
+        <div class="brand">SD Bansal College</div>
+        <div class="profile">
+            <label class="avatar" id="avatar" title="Tap to change photo">
+                <span id="initials">S</span>
+                <img id="photo" alt="Student photo">
+                <input type="file" id="photoInput" accept="image/*" hidden>
+            </label>
+            <div class="pname" id="pName">--</div>
+            <div class="penr" id="pEnr">--</div>
+            <div class="hint">Tap photo to change</div>
+        </div>
+        <nav class="menu"><a href="buses.html">All buses</a></nav>
+        <button id="logoutBtn" class="logout">Logout</button>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Right side -->
+    <div class="main">
+        <header class="topbar">
+            <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+            <h1>Dashboard</h1>
+            <div class="selectbus">
+                <label for="busSelect">Select bus</label>
+                <select id="busSelect"><option>Loading...</option></select>
+            </div>
+        </header>
+
+        <div class="content">
+            <section class="cards">
+                <div class="card"><div class="k">Status</div><div class="v"><span id="status">Waiting for bus...</span></div></div>
+                <div class="card"><div class="k">Next stop</div><div class="v" id="nextStop">--</div></div>
+                <div class="card"><div class="k">ETA to next stop</div><div class="v" id="eta">--</div></div>
+                <div class="card"><div class="k">ETA to college</div><div class="v" id="etaCollege">--</div></div>
+                <div class="card"><div class="k">Speed</div><div class="v" id="speed">--</div></div>
+                <div class="card"><div class="k">Last updated</div><div class="v" id="updated">--</div></div>
+            </section>
+
+            <section class="panel">
+                <h2>Live Bus Location</h2>
+                <div id="map"></div>
+                <div class="actions">
+                    <button class="btn start" id="startBtn" disabled>Start Tracking</button>
+                    <button class="btn stop" id="stopBtn">Stop Tracking</button>
+                    <button class="btn follow" id="followBtn">Follow Bus: ON</button>
+                </div>
+            </section>
+
+            <section class="panel">
+                <h2>Bus Route</h2>
+                <p class="routemeta">Bus <b id="busNumber">--</b> &middot; <span id="routeName">--</span></p>
+                <ol class="stops" id="stopList"></ol>
+            </section>
+        </div>
+    </div>
+</div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

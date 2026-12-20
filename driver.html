@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver - Share Bus Location</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚌%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+    <header>
+        <div class="topbar"><span></span><a href="#" id="logoutBtn">Logout</a></div>
+        <h1>Driver Panel</h1>
+        <p>Bus <span id="busNumber">--</span></p>
+    </header>
+
+    <main class="container">
+        <section class="driver-box">
+            <p><b>Sharing:</b> <span id="sendStatus" class="off">Stopped</span></p>
+            <p><b>Latitude:</b> <span id="lat">--</span></p>
+            <p><b>Longitude:</b> <span id="lng">--</span></p>
+            <p><b>Speed:</b> <span id="spd">--</span></p>
+            <p><b>Accuracy:</b> <span id="acc">--</span></p>
+            <p id="msg" class="notice"></p>
+        </section>
+
+        <section class="driver-box" id="recBox">
+            <h2 style="color:#123b70;margin-bottom:10px">Save stop locations</h2>
+            <p class="notice" style="text-align:left;margin:0 0 10px">One-time setup: drive your route once. At each stop, press the button.</p>
+            <p><b>Next stop to save:</b> <span id="recNext">--</span></p>
+            <p><b>Saved:</b> <span id="recCount">--</span></p>
+            <button id="saveStop">Save this stop here</button>
+            <button id="undoStop">Undo last</button>
+            <p id="recMsg" class="notice"></p>
+        </section>
+
+        <section class="controls">
+            <button id="startShare">Start Sharing Location</button>
+            <button id="stopShare">Stop Sharing</button>
+        </section>
+
+        <p class="notice">Keep this page open and the screen on during the trip.</p>
+    </main>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="driver.js"></script>
+</body>
+</html>

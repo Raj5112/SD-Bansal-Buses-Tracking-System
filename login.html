@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SD Bansal Buses Tracking System</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🚌%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+    <nav class="nav">
+        <img class="logo-college" src="assets/bgi-logo.png" width="1008" height="416" alt="Bansal Group of Institutes, BGI-Indore">
+        <div class="nav-links">
+            <a href="#top" class="active">Login</a>
+            <a href="#how">How it works</a>
+        </div>
+    </nav>
+
+    <section class="hero" id="top">
+        <!-- Phone illustration -->
+        <svg class="art phone" viewBox="0 0 200 340" aria-hidden="true">
+            <rect x="20" y="4" width="160" height="330" rx="26" fill="#1e293b"/>
+            <rect x="34" y="34" width="132" height="262" rx="8" fill="#eaf1ff"/>
+            <rect x="46" y="200" width="70" height="60" rx="6" fill="#cfe8d4"/>
+            <path d="M34 120 L166 170 M60 34 L110 296 M34 230 L166 210" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M34 120 L166 170" stroke="#9db7ee" stroke-width="3" fill="none" stroke-dasharray="8 8"/>
+            <circle cx="100" cy="150" r="38" fill="none" stroke="#1d4ed8" stroke-width="5" opacity=".35"/>
+            <circle cx="100" cy="150" r="24" fill="none" stroke="#1d4ed8" stroke-width="5"/>
+            <circle cx="100" cy="150" r="10" fill="#1d4ed8"/>
+            <rect x="76" y="14" width="48" height="8" rx="4" fill="#475569"/>
+            <circle cx="100" cy="316" r="9" fill="#475569"/>
+        </svg>
+        <!-- Bus illustration -->
+        <svg class="art bus" viewBox="0 0 360 190" aria-hidden="true">
+            <ellipse cx="180" cy="172" rx="150" ry="9" fill="#00000033"/>
+            <rect x="14" y="30" width="330" height="116" rx="22" fill="#fff"/>
+            <rect x="14" y="104" width="330" height="22" fill="#1d4ed8"/>
+            <g fill="#bcd3ff"><rect x="34" y="46" width="48" height="42" rx="6"/><rect x="92" y="46" width="48" height="42" rx="6"/><rect x="150" y="46" width="48" height="42" rx="6"/><rect x="208" y="46" width="48" height="42" rx="6"/></g>
+            <path d="M270 46 h52 a14 14 0 0 1 14 14 v28 h-66z" fill="#0f2f6b"/>
+            <rect x="330" y="122" width="12" height="10" rx="3" fill="#fde68a"/>
+            <g><circle cx="82" cy="148" r="22" fill="#0f172a"/><circle cx="82" cy="148" r="10" fill="#cbd5e1"/><circle cx="280" cy="148" r="22" fill="#0f172a"/><circle cx="280" cy="148" r="10" fill="#cbd5e1"/></g>
+        </svg>
+
+        <h1>Live Bus Tracking</h1>
+        <p class="sub">Know where your college bus is, before you leave home.</p>
+
+        <div class="card">
+            <div class="tabs">
+                <button id="tabLogin" class="tab active">Login</button>
+                <button id="tabReg" class="tab">Register</button>
+            </div>
+            <div id="nameBox" style="display:none">
+                <label for="name">Full name</label>
+                <input id="name" type="text" autocomplete="name" placeholder="e.g. Raj Jat">
+            </div>
+            <label for="enr">Enrollment No. / Driver ID</label>
+            <input id="enr" type="text" autocomplete="username" placeholder="Enter your enrollment number">
+            <label for="pw">Password</label>
+            <input id="pw" type="password" autocomplete="current-password" placeholder="At least 6 characters">
+            <label class="showpw"><input type="checkbox" id="showPw"> Show password</label>
+            <button id="goBtn">Login</button>
+            <p id="msg"></p>
+            <p class="driver-note">Drivers: log in with the Driver ID given to you.</p>
+        </div>
+
+        <p class="tagline">SD Bansal Buses Tracking shows your bus's live location, estimated arrival time and running status in real time.</p>
+        <div class="chips"><span>📍 Live location</span><span>⏱ Estimated arrival</span><span>🚌 Running status</span></div>
+    </section>
+
+    <section class="how" id="how">
+        <h2>How it works</h2>
+        <div class="steps">
+            <div class="step"><b>1</b><h3>Register</h3><p>Sign up once with your name, enrollment number and a password.</p></div>
+            <div class="step"><b>2</b><h3>Select your bus</h3><p>Pick your bus number from the list of college buses.</p></div>
+            <div class="step"><b>3</b><h3>Track it live</h3><p>Watch the bus move on the map with next stop and arrival time.</p></div>
+        </div>
+    </section>
+
+    <footer>Sushila Devi Bansal College, Indore &middot; SD Bansal Buses Tracking System</footer>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
