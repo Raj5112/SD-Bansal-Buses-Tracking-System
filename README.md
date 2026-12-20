@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SD Bansal Buses Tracking System
 Live college bus tracking. The driver's phone shares its GPS location, Firebase passes it on in real time, and students see the bus on a map with the next stop and ETA.
 
@@ -41,3 +42,9 @@ Open `login.html` with VS Code Live Server. Phone GPS needs HTTPS, so for real d
 ## Limits
 - Free Firebase allows 100 simultaneous connections; a college-wide launch needs the Blaze plan.
 - The browser stops GPS when the phone locks; keep the driver's screen on (a background-GPS mobile app is the next step).
+=======
+# SD-Bansal-Buses-Tracking-System
+This is my first Git Repository and My first project 
+<br>
+Author - Raaj 
+>>>>>>> 1980743c09ab8cd18222ec71de35463c936e8506
